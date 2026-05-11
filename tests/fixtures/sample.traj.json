@@ -1,0 +1,157 @@
+{
+  "info": {
+    "model_stats": {
+      "instance_cost": 0.05,
+      "api_calls": 12
+    },
+    "exit_status": "Submitted",
+    "config": {
+      "agent": { "step_limit": 250, "cost_limit": 3.0 },
+      "model": { "model_name": "anthropic/claude-opus-4-6" }
+    },
+    "mini_version": "2.0.0"
+  },
+  "trajectory_format": "mini-swe-agent-1.1",
+  "messages": [
+    {"role": "system", "content": "You are a coding agent."},
+    {"role": "user", "content": "Fix the failing test."},
+
+    {
+      "role": "assistant",
+      "content": "Inspect the repository.",
+      "tool_calls": [
+        {
+          "id": "toolu_01",
+          "type": "function",
+          "function": {"name": "bash", "arguments": "{\"command\": \"ls\"}"}
+        }
+      ],
+      "extra": {
+        "actions": [{"command": "ls"}],
+        "cost": 0.001,
+        "timestamp": 1706000010.0
+      }
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>\nREADME.md\n</output>",
+      "tool_call_id": "toolu_01",
+      "extra": {"returncode": 0, "timestamp": 1706000011.0}
+    },
+
+    {
+      "role": "assistant",
+      "content": "Search for relevant functions.",
+      "tool_calls": [
+        {
+          "id": "toolu_02",
+          "type": "function",
+          "function": {"name": "bash", "arguments": "{\"command\": \"grep -r \\\"def\\\" .\"}"}
+        }
+      ],
+      "extra": {
+        "actions": [{"command": "grep -r \"def\" ."}],
+        "cost": 0.001,
+        "timestamp": 1706000012.0
+      }
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>\n./app.py\n</output>",
+      "tool_call_id": "toolu_02",
+      "extra": {"returncode": 0, "timestamp": 1706000013.0}
+    },
+
+    {
+      "role": "assistant",
+      "content": "Try an edit.",
+      "tool_calls": [
+        {
+          "id": "toolu_03",
+          "type": "function",
+          "function": {"name": "bash", "arguments": "{\"command\": \"sed -i 's/foo/bar/' file1.py\"}"}
+        }
+      ],
+      "extra": {
+        "actions": [{"command": "sed -i 's/foo/bar/' file1.py"}],
+        "cost": 0.001,
+        "timestamp": 1706000014.0
+      }
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>1</returncode>\n<output>\nerror\n</output>",
+      "tool_call_id": "toolu_03",
+      "extra": {"returncode": 1, "timestamp": 1706000015.0}
+    },
+
+    {
+      "role": "assistant",
+      "content": "Apply a new file.",
+      "tool_calls": [
+        {
+          "id": "toolu_04",
+          "type": "function",
+          "function": {"name": "bash", "arguments": "{\"command\": \"cat << 'EOF' > file2.py\"}"}
+        }
+      ],
+      "extra": {
+        "actions": [{"command": "cat << 'EOF' > file2.py"}],
+        "cost": 0.001,
+        "timestamp": 1706000016.0
+      }
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>\nok\n</output>",
+      "tool_call_id": "toolu_04",
+      "extra": {"returncode": 0, "timestamp": 1706000017.0}
+    },
+
+    {
+      "role": "assistant",
+      "content": "Run tests.",
+      "tool_calls": [
+        {
+          "id": "toolu_05",
+          "type": "function",
+          "function": {"name": "bash", "arguments": "{\"command\": \"pytest tests/\"}"}
+        }
+      ],
+      "extra": {
+        "actions": [{"command": "pytest tests/"}],
+        "cost": 0.001,
+        "timestamp": 1706000018.0
+      }
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>\npassed\n</output>",
+      "tool_call_id": "toolu_05",
+      "extra": {"returncode": 0, "timestamp": 1706000019.0}
+    },
+
+    {
+      "role": "assistant",
+      "content": "Submit.",
+      "tool_calls": [
+        {
+          "id": "toolu_06",
+          "type": "function",
+          "function": {"name": "bash", "arguments": "{\"command\": \"echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\"}"}
+        }
+      ],
+      "extra": {
+        "actions": [{"command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"}],
+        "cost": 0.001,
+        "timestamp": 1706000020.0
+      }
+    },
+    {
+      "role": "tool",
+      "content": "<returncode>0</returncode>\n<output>\ndone\n</output>",
+      "tool_call_id": "toolu_06",
+      "extra": {"returncode": 0, "timestamp": 1706000021.0}
+    }
+  ]
+}
